@@ -1,0 +1,52 @@
+/* ---- Reset & base ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --font: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  --bg-page:      #f3f4f6;
+  --bg-card:      #ffffff;
+  --bg-outside:   #f9fafb;
+  --bg-today:     #4f46e5;
+  --bg-today-num: #ffffff;
+  --border:       #e5e7eb;
+  --text-primary: #111827;
+  --text-muted:   #9ca3af;
+  --text-outside: #c4c9d4;
+  --accent:       #4f46e5;
+  --shadow:       0 4px 24px rgba(0,0,0,0.08);
+
+  font-family: var(--font);
+  font-size: 16px;
+  color: var(--text-primary);
+  background: var(--bg-page);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page:      #0f1117;
+    --bg-card:      #1a1d27;
+    --bg-outside:   #13151e;
+    --bg-today:     #6366f1;
+    --bg-today-num: #ffffff;
+    --border:       #2a2d3a;
+    --text-primary: #f3f4f6;
+    --text-muted:   #6b7280;
+    --text-outside: #3a3e52;
+    --accent:       #818cf8;
+    --shadow:       0 4px 24px rgba(0,0,0,0.4);
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

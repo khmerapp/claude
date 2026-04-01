@@ -1,0 +1,236 @@
+/* ---- App shell ---- */
+.app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 16px 48px;
+}
+
+/* ---- Calendar container ---- */
+.calendar {
+  width: 100%;
+  max-width: 1100px;
+  background: var(--bg-card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* ---- Header ---- */
+.calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.calendar__title-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.calendar__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  min-width: 220px;
+  text-align: center;
+}
+
+/* ---- Buttons ---- */
+.cal-btn {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+}
+
+.cal-btn--ghost {
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 1.8rem;
+  line-height: 1;
+  padding: 4px 14px;
+}
+
+.cal-btn--ghost:hover {
+  background: var(--border);
+}
+
+.cal-btn--ghost:active {
+  transform: scale(0.94);
+}
+
+.cal-btn--today {
+  background: var(--accent);
+  color: #fff;
+  padding: 7px 18px;
+}
+
+.cal-btn--today:hover {
+  opacity: 0.88;
+}
+
+.cal-btn--today:active {
+  transform: scale(0.96);
+}
+
+/* ---- Day-of-week row ---- */
+.calendar__dow-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+
+.calendar__dow {
+  padding: 10px 0;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ---- Calendar grid ---- */
+.calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+/* ---- Individual day cell ---- */
+.cal-day {
+  min-height: 120px;
+  padding: 10px 8px 8px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--bg-card);
+  transition: background 0.12s;
+}
+
+/* Remove right border for last column */
+.cal-day:nth-child(7n) {
+  border-right: none;
+}
+
+/* Remove bottom border for last row */
+.calendar__grid .cal-day:nth-last-child(-n+7) {
+  border-bottom: none;
+}
+
+.cal-day--outside {
+  background: var(--bg-outside);
+}
+
+.cal-day--outside .cal-day__number {
+  color: var(--text-outside);
+}
+
+/* ---- Day number ---- */
+.cal-day__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  align-self: flex-start;
+}
+
+/* Today highlight */
+.cal-day--today .cal-day__number {
+  background: var(--bg-today);
+  color: var(--bg-today-num);
+}
+
+/* ---- Events list ---- */
+.cal-day__events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cal-event {
+  background: var(--event-color, #4f46e5);
+  color: #fff;
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+  transition: opacity 0.15s;
+}
+
+.cal-event:hover {
+  opacity: 0.85;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 700px) {
+  .app {
+    padding: 16px 8px 32px;
+  }
+
+  .calendar {
+    border-radius: 10px;
+  }
+
+  .calendar__header {
+    padding: 14px 12px;
+  }
+
+  .calendar__title {
+    font-size: 1.1rem;
+    min-width: 140px;
+  }
+
+  .cal-btn--ghost {
+    font-size: 1.4rem;
+    padding: 4px 10px;
+  }
+
+  .cal-btn--today {
+    font-size: 0.78rem;
+    padding: 5px 12px;
+  }
+
+  .cal-day {
+    min-height: 70px;
+    padding: 6px 4px 4px;
+  }
+
+  .cal-day__number {
+    width: 24px;
+    height: 24px;
+    font-size: 0.75rem;
+  }
+
+  .cal-event {
+    font-size: 0.62rem;
+    padding: 2px 4px;
+  }
+
+  .calendar__dow {
+    font-size: 0.65rem;
+  }
+}
